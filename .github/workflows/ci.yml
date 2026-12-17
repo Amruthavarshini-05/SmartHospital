@@ -39,7 +39,7 @@ jobs:
       - run: cd frontend && npm install --no-audit --no-fund && npm run build
 
     images:
-    runs-on: ubuntu-latest
+      runs-on: ubuntu-latest
     needs: [test]
     strategy:
       fail-fast: false
