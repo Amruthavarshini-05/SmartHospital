@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PatientRegistered",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "const": "PatientRegistered"
+    },
+    "event_version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "patient_id"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AppointmentRescheduled",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "const": "AppointmentRescheduled"
+    },
+    "event_version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "appointment_id": {
+          "type": "string"
+        },
+        "patient_id": {
+          "type": "string"
+        },
+        "doctor_id": {
+          "type": "string"
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "old_slot_id": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "appointment_id",
+        "patient_id",
+        "slot_id",
+        "old_slot_id",
+        "slot"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ]
+}

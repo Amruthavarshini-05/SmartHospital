@@ -1,0 +1,171 @@
+{
+  "uid": "sh-security-audit",
+  "title": "Smart Hospital - 6. Security and Audit",
+  "tags": [
+    "smart-hospital"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Failed logins and token errors",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (reason) (rate(sh_auth_failures_total[5m]))",
+          "instant": false,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "403 by role and service",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service, reason) (increase(sh_auth_failures_total{reason=~\"role_not_allowed|patient_scope\"}[1h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 3,
+      "type": "bargauge",
+      "title": "Access to restricted records by role",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service) (increase(sh_auth_failures_total[1h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "After-hours record access",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(sh_auth_failures_total[1h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Unusual access volume (reads per actor role per hour)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(sh_auth_failures_total[1h]))",
+          "instant": false,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "Audit-event volume by service",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service_name) (rate({__name__=~\"http_server_duration(_milliseconds)?_count\"}[1h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    }
+  ],
+  "description": "Audience: Security, compliance"
+}

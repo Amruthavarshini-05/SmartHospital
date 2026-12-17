@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LabOrdered",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "const": "LabOrdered"
+    },
+    "event_version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "encounter_id": {
+          "type": "string"
+        },
+        "patient_id": {
+          "type": "string"
+        },
+        "doctor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tests": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "order_id",
+        "encounter_id",
+        "patient_id",
+        "tests"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ]
+}

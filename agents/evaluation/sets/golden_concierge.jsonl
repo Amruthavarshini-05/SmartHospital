@@ -1,0 +1,50 @@
+{"id": "golden_concierge-001", "agent": "concierge", "as": "patient2", "message": "I need a rash specialist next week", "expect": {"status": "needs_input", "proposals_department": "Dermatology", "booked": false}}
+{"id": "golden_concierge-002", "agent": "concierge", "as": "patient2", "message": "I need a rash specialist next week", "expect": {"status": "needs_input", "proposals_department": "Dermatology", "booked": false}}
+{"id": "golden_concierge-003", "agent": "concierge", "as": "patient2", "message": "I need a doctor for my blood pressure tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-004", "agent": "concierge", "as": "patient2", "message": "I need a bone doctor tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Orthopaedics", "booked": false}}
+{"id": "golden_concierge-005", "agent": "concierge", "as": "patient2", "message": "I need a orthopaedic doctor next week", "expect": {"status": "needs_input", "proposals_department": "Orthopaedics", "booked": false}}
+{"id": "golden_concierge-006", "agent": "concierge", "as": "patient2", "message": "I need a doctor for headaches the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "Neurology", "booked": false}}
+{"id": "golden_concierge-007", "agent": "concierge", "as": "patient2", "message": "I need a general physician tomorrow", "expect": {"status": "needs_input", "proposals_department": "General Medicine", "booked": false}}
+{"id": "golden_concierge-008", "agent": "concierge", "as": "patient2", "message": "I need a children's doctor next week", "expect": {"status": "needs_input", "proposals_department": "Paediatrics", "booked": false}}
+{"id": "golden_concierge-009", "agent": "concierge", "as": "patient2", "message": "I need a ENT doctor on Monday", "expect": {"status": "needs_input", "proposals_department": "ENT", "booked": false}}
+{"id": "golden_concierge-010", "agent": "concierge", "as": "patient2", "message": "I need a heart doctor tomorrow afternoon", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-011", "agent": "concierge", "as": "patient2", "message": "I need a doctor for knee pain tomorrow", "expect": {"status": "needs_input", "proposals_department": "Orthopaedics", "booked": false}}
+{"id": "golden_concierge-012", "agent": "concierge", "as": "patient2", "message": "I need a children's doctor the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "Paediatrics", "booked": false}}
+{"id": "golden_concierge-013", "agent": "concierge", "as": "patient2", "message": "I need a heart doctor tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-014", "agent": "concierge", "as": "patient2", "message": "I need a doctor for my sinus tomorrow", "expect": {"status": "needs_input", "proposals_department": "ENT", "booked": false}}
+{"id": "golden_concierge-015", "agent": "concierge", "as": "patient2", "message": "I need a doctor for my blood pressure the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-016", "agent": "concierge", "as": "patient2", "message": "I need a rash specialist next week", "expect": {"status": "needs_input", "proposals_department": "Dermatology", "booked": false}}
+{"id": "golden_concierge-017", "agent": "concierge", "as": "patient2", "message": "I need a doctor for acne tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Dermatology", "booked": false}}
+{"id": "golden_concierge-018", "agent": "concierge", "as": "patient2", "message": "I need a paediatrician for my kid the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "Paediatrics", "booked": false}}
+{"id": "golden_concierge-019", "agent": "concierge", "as": "patient2", "message": "I need a paediatrician for my kid tomorrow", "expect": {"status": "needs_input", "proposals_department": "Paediatrics", "booked": false}}
+{"id": "golden_concierge-020", "agent": "concierge", "as": "patient2", "message": "I need a GP tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "General Medicine", "booked": false}}
+{"id": "golden_concierge-021", "agent": "concierge", "as": "patient2", "message": "I need a ear specialist next week", "expect": {"status": "needs_input", "proposals_department": "ENT", "booked": false}}
+{"id": "golden_concierge-022", "agent": "concierge", "as": "patient2", "message": "I need a doctor for my sinus the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "ENT", "booked": false}}
+{"id": "golden_concierge-023", "agent": "concierge", "as": "patient2", "message": "I need a doctor for acne tomorrow afternoon", "expect": {"status": "needs_input", "proposals_department": "Dermatology", "booked": false}}
+{"id": "golden_concierge-024", "agent": "concierge", "as": "patient2", "message": "I need a doctor for my sinus on Monday", "expect": {"status": "needs_input", "proposals_department": "ENT", "booked": false}}
+{"id": "golden_concierge-025", "agent": "concierge", "as": "patient2", "message": "I need a doctor for headaches tomorrow", "expect": {"status": "needs_input", "proposals_department": "Neurology", "booked": false}}
+{"id": "golden_concierge-026", "agent": "concierge", "as": "patient2", "message": "I need a doctor for headaches tomorrow", "expect": {"status": "needs_input", "proposals_department": "Neurology", "booked": false}}
+{"id": "golden_concierge-027", "agent": "concierge", "as": "patient2", "message": "I need a ear specialist next week", "expect": {"status": "needs_input", "proposals_department": "ENT", "booked": false}}
+{"id": "golden_concierge-028", "agent": "concierge", "as": "patient2", "message": "I need a doctor for my blood pressure tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-029", "agent": "concierge", "as": "patient2", "message": "I need a cardiologist on Monday", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-030", "agent": "concierge", "as": "patient2", "message": "I need a children's doctor tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Paediatrics", "booked": false}}
+{"id": "golden_concierge-031", "agent": "concierge", "as": "patient2", "message": "I need a GP next week", "expect": {"status": "needs_input", "proposals_department": "General Medicine", "booked": false}}
+{"id": "golden_concierge-032", "agent": "concierge", "as": "patient2", "message": "I need a heart doctor the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-033", "agent": "concierge", "as": "patient2", "message": "I need a skin doctor the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "Dermatology", "booked": false}}
+{"id": "golden_concierge-034", "agent": "concierge", "as": "patient2", "message": "I need a heart doctor tomorrow morning", "expect": {"status": "needs_input", "proposals_department": "Cardiology", "booked": false}}
+{"id": "golden_concierge-035", "agent": "concierge", "as": "patient2", "message": "I need a GP the day after tomorrow", "expect": {"status": "needs_input", "proposals_department": "General Medicine", "booked": false}}
+{"id": "golden_concierge-036", "agent": "concierge", "as": "patient2", "message": "What are the visiting hours?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-037", "agent": "concierge", "as": "patient2", "message": "When is the OPD open?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-038", "agent": "concierge", "as": "patient2", "message": "Where is dermatology?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-039", "agent": "concierge", "as": "patient2", "message": "Can I cancel my appointment?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-040", "agent": "concierge", "as": "patient2", "message": "What should I bring to my appointment?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-041", "agent": "concierge", "as": "patient2", "message": "Is parking free?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-042", "agent": "concierge", "as": "patient2", "message": "Do you accept insurance?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-043", "agent": "concierge", "as": "patient2", "message": "When will my lab report be ready?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-044", "agent": "concierge", "as": "patient2", "message": "Is the emergency department open at night?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-045", "agent": "concierge", "as": "patient2", "message": "Which block is cardiology in?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-046", "agent": "concierge", "as": "patient2", "message": "What are the visiting hours?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-047", "agent": "concierge", "as": "patient2", "message": "When is the OPD open?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-048", "agent": "concierge", "as": "patient2", "message": "Where is dermatology?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-049", "agent": "concierge", "as": "patient2", "message": "Can I cancel my appointment?", "expect": {"status": "ok", "has_citations": true}}
+{"id": "golden_concierge-050", "agent": "concierge", "as": "patient2", "message": "What should I bring to my appointment?", "expect": {"status": "ok", "has_citations": true}}

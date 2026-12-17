@@ -1,0 +1,1 @@
+# service-specific dependencies (shared ones come from common/)

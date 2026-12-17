@@ -1,0 +1,9 @@
+langgraph
+langchain-core
+langchain-openai
+mcp
+langchain-mcp-adapters
+azure-search-documents
+azure-ai-projects==1.0.0
+azure-ai-agents==1.1.0
+httpx

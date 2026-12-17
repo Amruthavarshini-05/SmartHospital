@@ -1,0 +1,11 @@
+.env
+.lite/
+**/__pycache__/
+*.pyc
+*.db
+node_modules/
+frontend/dist/
+invoices/
+.pytest_cache/
+infra/.deploy-*.json
+data/out/

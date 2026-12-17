@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CriticalLabValueDetected",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "const": "CriticalLabValueDetected"
+    },
+    "event_version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "test": {
+          "type": "string"
+        },
+        "patient_id": {
+          "type": "string"
+        },
+        "doctor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "test",
+        "value_ref"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ]
+}

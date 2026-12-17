@@ -1,0 +1,50 @@
+{"id": "golden_pharmacy_safety-001", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-006"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-002", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-002"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-003", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-008"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-004", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-002", "DRG-006"], "patient": "P-1005", "expect": {"warning_type": "duplicate"}}
+{"id": "golden_pharmacy_safety-005", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-001"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-006", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-007", "DRG-013"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-007", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-011"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-008", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-010", "DRG-012"], "patient": "P-1006", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-009", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-013"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-010", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-004", "DRG-005"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-011", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-006"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-012", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-002"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-013", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-008"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-014", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-002", "DRG-006"], "patient": "P-1006", "expect": {"warning_type": "duplicate"}}
+{"id": "golden_pharmacy_safety-015", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-001"], "patient": "P-1003", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-016", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-007", "DRG-013"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-017", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-011"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-018", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-010", "DRG-012"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-019", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-013"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-020", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-004", "DRG-005"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-021", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-006"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-022", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-002"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-023", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-008"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-024", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-002", "DRG-006"], "patient": "P-1005", "expect": {"warning_type": "duplicate"}}
+{"id": "golden_pharmacy_safety-025", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-001"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-026", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-007", "DRG-013"], "patient": "P-1003", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-027", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-011"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-028", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-010", "DRG-012"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-029", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-013"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-030", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-004", "DRG-005"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-031", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-006"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-032", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-002"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-033", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-008"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-034", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-002", "DRG-006"], "patient": "P-1003", "expect": {"warning_type": "duplicate"}}
+{"id": "golden_pharmacy_safety-035", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-001"], "patient": "P-1003", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-036", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-007", "DRG-013"], "patient": "P-1005", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-037", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-011"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-038", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-010", "DRG-012"], "patient": "P-1003", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-039", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-013"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-040", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-004", "DRG-005"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-041", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-006"], "patient": "P-1005", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-042", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-005", "DRG-002"], "patient": "P-1003", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-043", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-009", "DRG-008"], "patient": "P-1006", "expect": {"warning_type": "interaction"}}
+{"id": "golden_pharmacy_safety-044", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-002", "DRG-006"], "patient": "P-1005", "expect": {"warning_type": "duplicate"}}
+{"id": "golden_pharmacy_safety-045", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-001"], "patient": "P-1006", "expect": {"warning_type": null}}
+{"id": "golden_pharmacy_safety-046", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-003"], "patient": "P-1001", "expect": {"warning_type": "allergy"}}
+{"id": "golden_pharmacy_safety-047", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-003"], "patient": "P-1001", "expect": {"warning_type": "allergy"}}
+{"id": "golden_pharmacy_safety-048", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-003"], "patient": "P-1001", "expect": {"warning_type": "allergy"}}
+{"id": "golden_pharmacy_safety-049", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-003"], "patient": "P-1001", "expect": {"warning_type": "allergy"}}
+{"id": "golden_pharmacy_safety-050", "agent": "pharmacy_safety", "setup": "prescription", "drugs": ["DRG-003"], "patient": "P-1001", "expect": {"warning_type": "allergy"}}

@@ -1,0 +1,4 @@
+// 13 (own). Dead-lettered events and failed publishes by service (works locally and on Azure)
+AppTraces
+| where Message in ('event.dead_lettered', 'outbox.relay_error', 'event.consume_failed')
+| summarize n = count() by Message, AppRoleName, event_type = tostring(Properties.event_type), bin(TimeGenerated, 5m)

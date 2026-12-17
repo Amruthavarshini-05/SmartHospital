@@ -1,0 +1,6 @@
+// 14 (own). Telemetry privacy test (T9): search all telemetry for a synthetic patient name or phone. Expect 0 rows.
+let needle = 'Aarav';
+union AppTraces, AppRequests, AppDependencies, AppExceptions
+| where TimeGenerated > ago(7d)
+| where * contains needle
+| take 10

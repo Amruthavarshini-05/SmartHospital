@@ -1,0 +1,22 @@
+<policies>
+  <inbound>
+    <base />
+    <set-header name="x-correlation-id" exists-action="skip">
+      <value>@(context.RequestId.ToString())</value>
+    </set-header>
+    <rate-limit-by-key calls="300" renewal-period="60" counter-key="@(context.Request.IpAddress)" />
+    <choose>
+      <when condition="@(!context.Request.Url.Path.EndsWith("/auth/login") &amp;&amp; !context.Request.Url.Path.EndsWith("/auth/jwks"))">
+        <validate-jwt header-name="Authorization" failed-validation-httpcode="401" require-scheme="Bearer">
+          <openid-config url="{{OPENID_CONFIG_URL}}" />
+          <audiences><audience>smart-hospital</audience></audiences>
+          <issuers><issuer>smart-hospital-identity</issuer></issuers>
+        </validate-jwt>
+      </when>
+    </choose>
+    <validate-content unspecified-content-type-action="ignore" max-size="1048576" size-exceeded-action="prevent" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

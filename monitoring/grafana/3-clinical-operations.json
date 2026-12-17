@@ -1,0 +1,190 @@
+{
+  "uid": "sh-clinical-operations",
+  "title": "Smart Hospital - 3. Clinical Operations",
+  "tags": [
+    "smart-hospital"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Appointments booked by channel",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (channel) (increase(sh_appointments_booked_total[1h]))",
+          "instant": false,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "No-shows by department",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (department) (increase(sh_appointments_noshow_total[24h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 3,
+      "type": "bargauge",
+      "title": "OPD wait time by department (avg min)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (department) (rate({__name__=~\"sh_opd_wait_ms.*_sum\"}[1h])) / sum by (department) (rate({__name__=~\"sh_opd_wait_ms.*_count\"}[1h])) / 60000",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 4,
+      "type": "bargauge",
+      "title": "Lab turnaround by test group (avg min)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (test_group) (rate({__name__=~\"sh_lab_turnaround_ms.*_sum\"}[1h])) / sum by (test_group) (rate({__name__=~\"sh_lab_turnaround_ms.*_count\"}[1h])) / 60000",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "Critical alerts by status",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (increase(sh_lab_critical_alerts_total[24h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "Bed occupancy by ward",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * max by (ward) (sh_beds_occupancy_ratio)",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Stock alerts",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (category) (increase(sh_pharmacy_stock_low_total[24h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    }
+  ],
+  "description": "Audience: Administrator, managers"
+}

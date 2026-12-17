@@ -1,0 +1,147 @@
+# Smart Hospital: full local platform.
+#   cp .env.example .env      (fill in the passwords; Azure OpenAI values are optional)
+#   docker compose up --build
+# UI and API:  http://localhost:8800      Grafana: http://localhost:3000   Jaeger: http://localhost:16686
+# Prometheus:  http://localhost:9090      RabbitMQ: http://localhost:15672 (guest/guest)
+
+x-service-env: &service-env
+  TZ: Asia/Kolkata
+  ENVIRONMENT: local
+  LOG_LEVEL: INFO
+  BUS_BACKEND: rabbitmq
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+  APPLICATIONINSIGHTS_CONNECTION_STRING: ${APPLICATIONINSIGHTS_CONNECTION_STRING:-}
+  JWT_PUBLIC_KEY_URL: http://identity:8000/v1/auth/jwks
+  SERVICE_ACCOUNT_PASSWORD: ${SERVICE_ACCOUNT_PASSWORD:?set SERVICE_ACCOUNT_PASSWORD in .env}
+  PATIENT_REF_HMAC_KEY: ${PATIENT_REF_HMAC_KEY:?set PATIENT_REF_HMAC_KEY in .env}
+  CRITICAL_ACK_TARGET_SEC: ${CRITICAL_ACK_TARGET_SEC:-300}
+
+x-agent-env: &agent-env
+  <<: *service-env
+  AOAI_ENDPOINT: ${AOAI_ENDPOINT:-}
+  AOAI_API_KEY: ${AOAI_API_KEY:-}
+  AOAI_API_VERSION: ${AOAI_API_VERSION:-2024-10-21}
+  CHAT_DEPLOYMENT: ${CHAT_DEPLOYMENT:-gpt-4.1-mini}
+  EMBED_DEPLOYMENT: ${EMBED_DEPLOYMENT:-text-embedding-ada-002}
+  SEARCH_ENDPOINT: ${SEARCH_ENDPOINT:-}
+  SEARCH_API_KEY: ${SEARCH_API_KEY:-}
+  SEARCH_INDEX: ${SEARCH_INDEX:-hospital-knowledge}
+  FOUNDRY_PROJECT_ENDPOINT: ${FOUNDRY_PROJECT_ENDPOINT:-}
+  FOUNDRY_AGENT_ID: ${FOUNDRY_AGENT_ID:-}
+  USE_FOUNDRY_BILLING_AGENT: ${USE_FOUNDRY_BILLING_AGENT:-false}
+  MAX_TOKENS_PER_REQUEST: ${MAX_TOKENS_PER_REQUEST:-900}
+  DAILY_TOKEN_BUDGET: ${DAILY_TOKEN_BUDGET:-300000}
+  APPROVAL_TIMEOUT_MIN: ${APPROVAL_TIMEOUT_MIN:-240}
+  PROMETHEUS_URL: http://prometheus:9090
+
+x-svc: &svc
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+
+services:
+  # ------------------------------------------------------------ infrastructure
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: "${PG_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql/data, ./infra/local/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+    ports: ["5433:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, retries: 20 }
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports: ["15673:15672"]
+    command: sh -c "rabbitmq-plugins enable --offline rabbitmq_prometheus && rabbitmq-server"
+    healthcheck: { test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"], interval: 10s, retries: 20 }
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otel.yaml"]
+    volumes: [./infra/local/otel-collector.yaml:/etc/otel.yaml:ro]
+    depends_on: [jaeger]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment: { COLLECTOR_OTLP_ENABLED: "true" }
+    ports: ["16686:16686"]
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    volumes: [./infra/local/prometheus.yml:/etc/prometheus/prometheus.yml:ro, ./monitoring/alerts/prometheus-alerts.yml:/etc/prometheus/alerts.yml:ro]
+    ports: ["9091:9090"]
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment: { GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-admin}" }
+    volumes: [./infra/local/grafana/provisioning:/etc/grafana/provisioning:ro, ./monitoring/grafana:/var/lib/grafana/dashboards:ro]
+    ports: ["3010:3000"]
+    depends_on: [prometheus]
+
+  # ------------------------------------------------------------ business services (internal only)
+  identity:
+    <<: *svc
+    build: { context: ., dockerfile: services/identity/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: identity-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/identity" }
+  patient:
+    <<: *svc
+    build: { context: ., dockerfile: services/patient/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: patient-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/patient" }
+  doctor:
+    <<: *svc
+    build: { context: ., dockerfile: services/doctor_staff/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: doctor-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/doctor" }
+  appointment:
+    <<: *svc
+    build: { context: ., dockerfile: services/appointment/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: appointment-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/appointment" }
+  emr:
+    <<: *svc
+    build: { context: ., dockerfile: services/emr/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: emr-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/emr" }
+  lab:
+    <<: *svc
+    build: { context: ., dockerfile: services/lab/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: lab-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/lab" }
+  pharmacy:
+    <<: *svc
+    build: { context: ., dockerfile: services/pharmacy/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: pharmacy-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/pharmacy" }
+  billing:
+    <<: *svc
+    build: { context: ., dockerfile: services/billing/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: billing-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/billing", INVOICE_DIR: /tmp/invoices }
+  bed:
+    <<: *svc
+    build: { context: ., dockerfile: services/bed_ward/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: bed-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/bed" }
+  notification:
+    <<: *svc
+    build: { context: ., dockerfile: services/notification/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: notification-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/notification", MOCK_FAILURE_RATE: "${MOCK_FAILURE_RATE:-0}" }
+
+  # ------------------------------------------------------------ agent layer
+  mcp:
+    <<: *svc
+    build: { context: ., dockerfile: agents/Dockerfile }
+    environment: { <<: *agent-env, SERVICE_NAME: mcp-servers, APP_MODULE: "mcp_servers.main:app" }
+  agents:
+    <<: *svc
+    build: { context: ., dockerfile: agents/Dockerfile }
+    environment: { <<: *agent-env, SERVICE_NAME: agents-service, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/agents", SUBSCRIPTION_NAME: agents-service, APP_MODULE: "host.main:app" }
+  orchestrator:
+    <<: *svc
+    build: { context: ., dockerfile: agents/Dockerfile }
+    environment: { <<: *agent-env, SERVICE_NAME: orchestrator, DATABASE_URL: "postgresql+asyncpg://postgres:${PG_PASSWORD:?set PG_PASSWORD in .env}@postgres:5432/orchestrator", APP_MODULE: "orchestrator.main:app" }
+
+  # ------------------------------------------------------------ the only public entry point
+  gateway:
+    restart: unless-stopped
+    build: { context: ., dockerfile: services/gateway/Dockerfile }
+    environment: { <<: *service-env, SERVICE_NAME: api-gateway }
+    ports: ["8800:8000"]
+    depends_on: [identity, patient, doctor, appointment, emr, lab, pharmacy, billing, bed, notification, orchestrator]
+
+volumes:
+  pgdata: {}

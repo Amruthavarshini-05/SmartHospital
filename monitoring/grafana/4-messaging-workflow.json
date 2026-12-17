@@ -1,0 +1,200 @@
+{
+  "uid": "sh-messaging-workflow",
+  "title": "Smart Hospital - 4. Messaging and Workflow",
+  "tags": [
+    "smart-hospital"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Active and dead-letter messages per entity",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (queue) (rabbitmq_queue_messages_ready)",
+          "instant": false,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Publish vs consume rate",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(sh_events_published_total[5m])) or sum(rate(sh_events_consumed_total[5m]))",
+          "instant": false,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Event end-to-end latency p95 (ms)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, event_type) (rate({__name__=~\"sh_events_latency_ms.*_bucket\"}[5m])))",
+          "instant": false,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Dead-lettered events",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (event_type, service) (increase(sh_events_dead_lettered_total[1h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Outbox relay errors",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service) (rate(sh_events_published_total[5m]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Admission saga progress",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (event_type) (increase(sh_events_consumed_total{event_type=~\"PatientAdmitted|PatientDischarged|InvoiceGenerated\"}[1h]))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "SLO: events processed without dead-lettering (%)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(increase(sh_events_consumed_total[7d])) / (sum(increase(sh_events_consumed_total[7d])) + sum(increase(sh_events_dead_lettered_total[7d])))",
+          "instant": true,
+          "legendFormat": "__auto"
+        }
+      ],
+      "options": {}
+    }
+  ],
+  "description": "Audience: Engineers, SRE"
+}

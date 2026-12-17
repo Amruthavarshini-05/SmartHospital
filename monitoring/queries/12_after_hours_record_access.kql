@@ -1,0 +1,7 @@
+// 12 (own). Access to restricted records outside working hours (IST 20:00-07:00)
+AppTraces
+| where Message == 'audit.record' and tostring(Properties.action) == 'read'
+| extend local_hour = datetime_part('hour', TimeGenerated + 5h + 30m)
+| where local_hour >= 20 or local_hour < 7
+| summarize reads = count() by role = tostring(Properties.user_role), AppRoleName, bin(TimeGenerated, 1h)
+| order by reads desc

@@ -1,0 +1,7 @@
+// 8 (own). Admission-to-invoice saga progress: which events each admission's flow reached
+AppTraces
+| where Message in ('event.published', 'event.consumed') and tostring(Properties.event_type) in ('PatientAdmitted', 'PatientDischarged', 'InvoiceGenerated', 'AdmissionCancelled')
+| summarize steps = make_set(strcat(tostring(Properties.event_type), '@', AppRoleName)), first = min(TimeGenerated), last = max(TimeGenerated)
+    by patient_ref = tostring(Properties.patient_ref)
+| extend minutes = datetime_diff('minute', last, first)
+| order by last desc

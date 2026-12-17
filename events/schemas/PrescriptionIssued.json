@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrescriptionIssued",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "const": "PrescriptionIssued"
+    },
+    "event_version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "prescription_id": {
+          "type": "string"
+        },
+        "encounter_id": {
+          "type": "string"
+        },
+        "patient_id": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "prescription_id",
+        "patient_id",
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ]
+}

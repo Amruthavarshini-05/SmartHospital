@@ -1,0 +1,7 @@
+// 11 (own). Token use and estimated cost per agent per day (gpt-4.1-mini list prices; adjust to your contract)
+AppMetrics
+| where Name == 'sh.llm.tokens' and TimeGenerated > ago(30d)
+| extend kind = tostring(Properties.kind), agent = tostring(Properties.agent)
+| summarize tokens = sum(Sum) by bin(TimeGenerated, 1d), agent, kind
+| extend est_cost_usd = iff(kind == 'prompt', tokens * 0.40 / 1e6, tokens * 1.60 / 1e6)
+| order by TimeGenerated desc

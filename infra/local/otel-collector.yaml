@@ -1,0 +1,27 @@
+# Local OpenTelemetry collector: services export OTLP here; traces go to Jaeger, metrics to Prometheus.
+receivers:
+  otlp:
+    protocols:
+      grpc: { endpoint: 0.0.0.0:4317 }
+      http: { endpoint: 0.0.0.0:4318 }
+processors:
+  batch: {}
+  # Defence in depth: drop any attribute that could carry personal data if a developer adds it by mistake.
+  attributes/privacy:
+    actions:
+      - { key: patient_name, action: delete }
+      - { key: phone, action: delete }
+      - { key: email, action: delete }
+      - { key: db.statement, action: delete }
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls: { insecure: true }
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    resource_to_telemetry_conversion: { enabled: true }
+  debug: { verbosity: basic }
+service:
+  pipelines:
+    traces: { receivers: [otlp], processors: [attributes/privacy, batch], exporters: [otlp/jaeger] }
+    metrics: { receivers: [otlp], processors: [batch], exporters: [prometheus] }

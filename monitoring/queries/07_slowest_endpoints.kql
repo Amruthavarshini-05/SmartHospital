@@ -1,0 +1,7 @@
+// 7 (own). Slowest endpoints with error share, last hour
+AppRequests
+| where TimeGenerated > ago(1h)
+| summarize p50 = percentile(DurationMs, 50), p95 = percentile(DurationMs, 95), errors = countif(toint(ResultCode) >= 500), calls = count() by AppRoleName, Name
+| extend error_pct = round(100.0 * errors / calls, 1)
+| order by p95 desc
+| take 20

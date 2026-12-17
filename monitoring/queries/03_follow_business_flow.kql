@@ -1,0 +1,5 @@
+// 3. Follow one business flow across services by correlation id (replace the id)
+AppTraces
+| where tostring(Properties.correlation_id) == 'c-8841'
+| project TimeGenerated, AppRoleName, SeverityLevel, Message, Properties
+| order by TimeGenerated asc

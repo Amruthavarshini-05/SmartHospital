@@ -1,0 +1,59 @@
+# Continuous integration: lint, unit + contract tests, UI build, image build and vulnerability scan.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          pip install -c common/constraints.txt ./common -r agents/requirements.txt reportlab bcrypt pytest pytest-asyncio ruff
+      - name: Lint
+        run: ruff check common services agents tests --select E9,F63,F7,F82 --output-format=github
+      - name: Unit and contract tests
+        env: { PYTHONPATH: "agents" }
+        run: pytest -q tests/unit tests/contract
+      - name: Integration smoke (all services as processes, SQLite + file bus)
+        run: |
+          python scripts/run_lite.py --reset > lite.log 2>&1 &
+          sleep 40
+          python tests/e2e/run_scenarios.py --base http://127.0.0.1:8800
+      - name: Telemetry privacy check (T9)
+        run: python tests/security/telemetry_privacy.py .lite
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lite-logs, path: .lite/*.log }
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: cd frontend && npm install --no-audit --no-fund && npm run build
+
+  images:
+    runs-on: ubuntu-latest
+    needs: [test]
+    strategy:
+      matrix:
+        image: [identity, patient, doctor_staff, appointment, emr, lab, pharmacy, billing, bed_ward, notification, gateway, agents]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          f=services/${{ matrix.image }}/Dockerfile; [ "${{ matrix.image }}" = "agents" ] && f=agents/Dockerfile
+          docker build -f $f -t sh/${{ matrix.image }}:${{ github.sha }} .
+      - name: Scan image (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: sh/${{ matrix.image }}:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"   # set to "1" to fail the build on findings

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LabResultReady",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "const": "LabResultReady"
+    },
+    "event_version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "patient_id": {
+          "type": "string"
+        },
+        "doctor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result_ref": {
+          "type": "string"
+        },
+        "abnormal": {
+          "type": "boolean"
+        },
+        "critical": {
+          "type": "boolean"
+        },
+        "tests": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "order_id",
+        "patient_id",
+        "result_ref",
+        "abnormal",
+        "tests"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ]
+}

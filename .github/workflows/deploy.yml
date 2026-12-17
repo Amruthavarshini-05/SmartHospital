@@ -1,0 +1,60 @@
+# Continuous deployment to Azure Container Apps with OIDC (no stored cloud secrets).
+# Repository variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, RESOURCE_GROUP, PREFIX
+# (federated credential for this repo on an app registration with Contributor on the resource group;
+#  if you cannot create one in the training tenant, run infra/azure/update.ps1 locally instead).
+name: deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["services/**", "agents/**", "common/**", "frontend/**"]
+permissions: { id-token: write, contents: read }
+concurrency: deploy-${{ github.ref }}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: dev
+    env:
+      RG: ${{ vars.RESOURCE_GROUP }}
+      P: ${{ vars.PREFIX }}
+      TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build images in ACR
+        run: |
+          set -e
+          ACR=${P}acr
+          declare -A F=([identity]=services/identity [patient]=services/patient [doctor]=services/doctor_staff [appointment]=services/appointment \
+            [emr]=services/emr [lab]=services/lab [pharmacy]=services/pharmacy [billing]=services/billing [bed]=services/bed_ward \
+            [notification]=services/notification [gateway]=services/gateway [agents]=agents)
+          for img in "${!F[@]}"; do az acr build -r $ACR -t $img:$TAG -f ${F[$img]}/Dockerfile . --no-logs -o none & done
+          wait
+      - name: Record current revisions (for rollback)
+        run: |
+          for app in $(az containerapp list -g $RG --query "[?starts_with(name,'$P-')].name" -o tsv); do
+            echo "$app=$(az containerapp show -g $RG -n $app --query properties.latestReadyRevisionName -o tsv)" >> revisions.env; done
+      - name: Deploy new revisions
+        run: |
+          SERVER=$(az acr show -n ${P}acr --query loginServer -o tsv)
+          for s in identity patient doctor appointment emr lab pharmacy billing bed notification gateway; do
+            az containerapp update -g $RG -n $P-$s --image $SERVER/$s:$TAG -o none; done
+          for s in agents mcp orchestrator; do az containerapp update -g $RG -n $P-$s --image $SERVER/agents:$TAG -o none; done
+      - name: Smoke test
+        id: smoke
+        run: |
+          GW=https://$(az containerapp show -g $RG -n $P-gateway --query properties.configuration.ingress.fqdn -o tsv)
+          sleep 60
+          pip install httpx
+          python tests/e2e/run_scenarios.py --base $GW --only safety,1
+      - name: Roll back on failure
+        if: failure() && steps.smoke.conclusion == 'failure'
+        run: |
+          while IFS== read app rev; do
+            az containerapp revision activate -g $RG -n $app --revision $rev -o none || true
+            az containerapp ingress traffic set -g $RG -n $app --revision-weight $rev=100 -o none || true
+          done < revisions.env

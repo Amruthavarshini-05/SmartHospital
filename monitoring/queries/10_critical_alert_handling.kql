@@ -1,0 +1,5 @@
+// 10 (own). Critical lab alerts: sent vs acknowledged vs late (SLO: 99% within 1 minute)
+AppMetrics
+| where Name == 'sh.lab.critical_alerts' and TimeGenerated > ago(7d)
+| summarize alerts = sum(Sum) by status = tostring(Properties.status), bin(TimeGenerated, 1h)
+| render columnchart

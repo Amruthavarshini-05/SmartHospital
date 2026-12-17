@@ -1,0 +1,6 @@
+// 9 (own). Human approvals: outcomes and wait time per agent
+AppMetrics
+| where Name in ('sh.agent.approvals', 'sh.agent.approval_wait_ms') and TimeGenerated > ago(7d)
+| summarize count_ = sum(iff(Name == 'sh.agent.approvals', Sum, 0.0)),
+            avg_wait_min = sum(iff(Name == 'sh.agent.approval_wait_ms', Sum, 0.0)) / max_of(sum(iff(Name == 'sh.agent.approval_wait_ms', ItemCount, 0)), 1) / 60000.0
+    by agent = tostring(Properties.agent), outcome = tostring(Properties.outcome)

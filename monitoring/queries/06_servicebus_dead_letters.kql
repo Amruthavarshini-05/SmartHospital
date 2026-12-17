@@ -1,0 +1,4 @@
+// 6. Service Bus dead-letter messages (needs the namespace diagnostic setting to the workspace)
+AzureMetrics
+| where ResourceProvider == 'MICROSOFT.SERVICEBUS' and MetricName == 'DeadletteredMessages'
+| summarize max_dead = max(Maximum) by bin(TimeGenerated, 5m), Resource
